@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Formulários para Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">✉️ Vitrine de componentes</span>
+    <h1>Formulários prontos para <span class="hl">copiar e colar</span></h1>
+    <p class="sub">Contato, login, cadastro, busca, newsletter e campos individuais — todos funcionando aqui na página. Teste cada um, clique em <strong>Ver código</strong> e copie o HTML, o CSS e o JavaScript para o seu site.</p>
+    <div class="stats">
+      <span class="stat"><b>24</b>modelos</span>
+      <span class="stat"><b>5</b>categorias</span>
+      <span class="stat"><b>HTML + CSS</b>em todos</span>
+      <span class="stat"><b>JS</b>nos interativos</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="busca" type="search" placeholder="Buscar: senha, contato, newsletter, estrela…" aria-label="Buscar formulário">
+      </div>
+      <button class="theme-btn" id="tema" type="button">🌙 Escuro</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <p class="count-line" id="contador"></p>
+  <main class="grid" id="grid"></main>
+  <div class="empty" id="vazio">
+    <strong>Nenhum formulário encontrado</strong>
+    Tente outra palavra — por exemplo “login”, “senha” ou “busca”.
+  </div>
+
+  <section class="how">
+    <h2>Como usar no seu site</h2>
+    <p>Cada modelo é independente: as classes têm nome próprio, então você pode colar vários na mesma página sem um quebrar o estilo do outro.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Copie o HTML</h3><p>Cole no <code>index.html</code>, no lugar onde o formulário vai aparecer.</p></div>
+      <div class="step"><div class="num">2</div><h3>Copie o CSS</h3><p>Cole no fim do seu <code>style.css</code>. Para mudar a cor principal, troque o código <code>#</code> que se repete no modelo.</p></div>
+      <div class="step"><div class="num">3</div><h3>Copie o JS (se tiver)</h3><p>Modelos com olhinho de senha, contador ou estrelas trazem um <code>script.js</code> curtinho — cole no seu arquivo de JavaScript.</p></div>
+    </div>
+    <ul class="tips">
+      <li>Troque o <code>action="#"</code> pelo destino real: uma página de obrigado, um serviço de formulários ou o envio para o WhatsApp.</li>
+      <li>Use o <code>type</code> certo em cada campo (<code>email</code>, <code>tel</code>, <code>password</code>) — no celular abre o teclado ideal e o navegador valida sozinho.</li>
+      <li><code>required</code> torna o campo obrigatório; <code>placeholder</code> é só um exemplo, não substitui o rótulo (<code>label</code>).</li>
+      <li><code>autocomplete="name"</code>, <code>"email"</code> e <code>"current-password"</code> fazem o navegador preencher os dados salvos.</li>
+      <li>Confira o contraste do texto do botão com o fundo — botão claro pede texto escuro.</li>
+      <li>Teste no celular: campos com fonte de 16px ou mais evitam o zoom automático ao tocar.</li>
+    </ul>
+  </section>
+
+  <footer>Feito para reutilizar: escolha, copie e adapte as cores e os textos ao seu projeto.</footer>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h2 id="modal-titulo"></h2><p id="modal-desc"></p></div>
+      <button class="close" id="fechar" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-preview" id="modal-preview"></div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="html" type="button">HTML</button>
+      <button class="tab" data-tab="css" type="button">CSS</button>
+      <button class="tab" data-tab="js" id="tab-js" type="button">JavaScript</button>
+    </div>
+    <div class="codebox"><pre><code id="codigo"></code></pre></div>
+    <p class="no-js" id="sem-js">Este modelo não precisa de JavaScript — só HTML e CSS.</p>
+    <div class="modal-actions">
+      <button class="btn primary" id="copiar-aba" type="button">Copiar esta parte</button>
+      <button class="btn" id="copiar-tudo" type="button">Copiar tudo junto</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<style id="estilos-modelos"></style>
+
+<script src="script.js"></script>
+</body>
+</html>
